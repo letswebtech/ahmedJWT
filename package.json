@@ -1,38 +1,46 @@
 {
   "name": "ahmedjwt",
-  "version": "1.0.0",
-  "description": "A package inspired by Tymon jWT",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "A small, zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
   "files": [
-    "lib/**/*"
+    "lib/**/*",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
-    "tsc": "tsc",
-    "start": "node  dist/app.js",
     "build": "tsc",
-    "format": "prettier --write \"src/**/*.ts\" \"src/**/*.js\"",
-    "lint": "tslint -p tsconfig.json",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm test && npm run lint",
-    "preversion": "npm run lint",
-    "version": "npm run format && git add -A src",
-    "postversion": "git push && git push --tags"
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.js",
+    "prepublishOnly": "npm run build && npm test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/letswebtech/ahmedJWT.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/letswebtech/ahmedJWT/issues"
+  "keywords": [
+    "jwt",
+    "json-web-token",
+    "auth",
+    "authentication",
+    "token",
+    "typescript"
+  ],
+  "author": "letswebtech <letswebtech@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
   },
-  "homepage": "https://github.com/letswebtech/ahmedJWT#readme",
   "devDependencies": {
-    "prettier": "^1.19.1",
-    "tslint": "^6.0.0",
-    "tslint-config-prettier": "^1.18.0",
-    "typescript": "^3.8.3"
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
   }
 }
