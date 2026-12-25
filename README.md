@@ -1,3 +1,18 @@
+# ⚠️ Deprecated
+
+**ahmedjwt is deprecated.** Please use **[cipher-jwt](https://www.npmjs.com/package/cipher-jwt)** instead.
+
+- npm: https://www.npmjs.com/package/cipher-jwt
+- GitHub: https://github.com/letswebtech/cipher-jwt
+
+Install the new package:
+
+```bash
+npm install cipher-jwt
+```
+
+---
+
 # ahmedjwt
 
 A small, zero-dependency JSON Web Token (JWT) library for Node.js with TypeScript types.
