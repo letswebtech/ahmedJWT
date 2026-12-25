@@ -43,4 +43,4 @@ jobs:
         run: |
           unset NODE_AUTH_TOKEN
           npm --version
-          npm publish --provenance --access public
+          npm publish --provenance --access public --loglevel verbose
